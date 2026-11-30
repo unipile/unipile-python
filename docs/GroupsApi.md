@@ -191,6 +191,7 @@ Name | Type | Description  | Notes
 Create a Post in a Group
 
 Publishes a new post in a social group the account owner is a member of. The post is visible to whoever can see the group's posts.
+      Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.
       LIMITATIONS: The post is published by the account owner: publishing as a company page is not supported. Available for Facebook and LinkedIn.
       <br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
 
@@ -268,6 +269,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Default Response |  -  |
+**202** | The resolved draft of a post that is either pending publication or has already been published. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -584,7 +584,7 @@ Name | Type | Description  | Notes
 
 Create a Job Posting Draft in an Existing Project
 
-Creates a new job posting as draft in a new project.
+Creates a new job posting as draft in an existing project.
       Use <a href="https://developer.unipile.com/v2.0/reference/publishrecruiterjobposting">Publish a Job Posting</a> to publish the job once you are ready.
       
 
@@ -1503,7 +1503,7 @@ Name | Type | Description  | Notes
 
 Get a Job Posting
 
-Retrieves a job posting by its ID.
+Retrieves a Classic job posting by its ID. Responses bypass the cache so the state can be checked after a publication error.
 
 ### Example
 
@@ -1588,7 +1588,7 @@ Name | Type | Description  | Notes
 
 Get the Budget for a Job Posting
 
-Returns available budget ranges, recommended budgets, and estimated impact.
+Returns available budget ranges, recommended budgets, estimated impact, and free posting eligibility reported by LinkedIn. Eligibility is decided by LinkedIn. Responses bypass the cache to reflect current budget and eligibility.
 
 ### Example
 
@@ -3450,7 +3450,7 @@ Name | Type | Description  | Notes
 
 List User Job Postings
 
-Returns a list of job postings created by the current user.
+Returns Classic job postings created by the current user. OPEN selects published jobs. Responses bypass the cache to reflect job posting mutations.
 
 ### Example
 
@@ -4650,7 +4650,7 @@ Name | Type | Description  | Notes
 
 Publish a Job Posting
 
-Publishes a job posting with specific budget options.
+Publishes a Classic job posting with the selected budget options. FREE requires eligibility reported by LinkedIn. Company verification must match the company on the draft; verification does not override LinkedIn restrictions. If publication cannot be confirmed, returns provider/internal_error: read the job with Cache-Control: no-cache and check LinkedIn before submitting another publication request.
 
 ### Example
 
@@ -5389,7 +5389,7 @@ void (empty response body)
 
 Submit Otp Verification Code
 
-Completes the process of member identity verification.
+Submits the Classic company verification code using the email, challenge ID, and company from verify-email. A negative code validation returns provider/invalid_checkpoint_code. A successful verification does not guarantee job publication eligibility or remove other LinkedIn restrictions.
 
 ### Example
 
@@ -5557,7 +5557,7 @@ Name | Type | Description  | Notes
 
 Verify Company Member Identity
 
-Verifies member identity by submitting an email address.
+Starts Classic company member verification with an email address. Public email domains return provider/invalid_parameters; domain mismatch or an unauthorized domain returns provider/insufficient_permissions. LinkedIn decides which work email domains are accepted for the selected company. Use the same company as the job draft and complete the returned challenge with submit-otp when required.
 
 ### Example
 

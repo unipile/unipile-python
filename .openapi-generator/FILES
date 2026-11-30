@@ -126,6 +126,8 @@ docs/CreateNewExperienceLocation.md
 docs/CreateNewExperienceMedia.md
 docs/CreateNewExperienceSkillsInner.md
 docs/CreateNewExperienceStartDate.md
+docs/CreatePost202Response.md
+docs/CreatePost202ResponsePost.md
 docs/CreatePostRequest.md
 docs/CreatePostRequestSpecifics.md
 docs/CreatePostRequestSpecificsAllOfInstagram.md
@@ -1005,6 +1007,8 @@ test/test_create_new_experience_location.py
 test/test_create_new_experience_media.py
 test/test_create_new_experience_skills_inner.py
 test/test_create_new_experience_start_date.py
+test/test_create_post202_response.py
+test/test_create_post202_response_post.py
 test/test_create_post_request.py
 test/test_create_post_request_specifics.py
 test/test_create_post_request_specifics_all_of_instagram.py
@@ -1900,6 +1904,8 @@ unipile/models/create_new_experience_location.py
 unipile/models/create_new_experience_media.py
 unipile/models/create_new_experience_skills_inner.py
 unipile/models/create_new_experience_start_date.py
+unipile/models/create_post202_response.py
+unipile/models/create_post202_response_post.py
 unipile/models/create_post_request.py
 unipile/models/create_post_request_specifics.py
 unipile/models/create_post_request_specifics_all_of_instagram.py
