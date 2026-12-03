@@ -27,6 +27,7 @@ Method | HTTP request | Description
 [**remove_post_comment_reaction**](PostsApi.md#remove_post_comment_reaction) | **DELETE** /v2/{account_id}/posts/{post_id}/comments/{comment_id}/reactions | Remove Reaction from a Comment
 [**remove_post_reaction**](PostsApi.md#remove_post_reaction) | **DELETE** /v2/{account_id}/posts/{post_id}/reactions | Remove Reaction from a Post
 [**reply_to_comment**](PostsApi.md#reply_to_comment) | **POST** /v2/{account_id}/posts/{post_id}/comments/{comment_id} | Reply to a Comment
+[**resolve_post_draft**](PostsApi.md#resolve_post_draft) | **GET** /v2/{account_id}/posts/drafts/{draft_id} | Resolve a Post Draft
 [**unpin_post_comment**](PostsApi.md#unpin_post_comment) | **DELETE** /v2/{account_id}/posts/{post_id}/comments/{comment_id}/pin | Unpin a Comment
 [**update_post**](PostsApi.md#update_post) | **PATCH** /v2/{account_id}/posts/{post_id} | Update a Post
 [**update_post_comment**](PostsApi.md#update_post_comment) | **PATCH** /v2/{account_id}/posts/{post_id}/comments/{comment_id} | Update a Comment
@@ -122,7 +123,7 @@ Name | Type | Description  | Notes
 
 Add Reaction to a Comment
 
-Adds a reaction to a post.
+Adds a reaction to a comment on a post.
 
 ### Example
 
@@ -293,6 +294,7 @@ Name | Type | Description  | Notes
 Create a Post in a Group
 
 Publishes a new post in a social group the account owner is a member of. The post is visible to whoever can see the group's posts.
+      Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.
       LIMITATIONS: The post is published by the account owner: publishing as a company page is not supported. Available for Facebook and LinkedIn.
       <br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
 
@@ -370,15 +372,16 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Default Response |  -  |
+**202** | The resolved draft of a post that is either pending publication or has already been published. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_post**
-> Post2 create_post(account_id, create_post_request)
+> Post1 create_post(account_id, create_post_request)
 
 Create a Post
 
-Creates a new post.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
+Creates a new post. Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
 
 ### Example
 
@@ -387,7 +390,7 @@ Creates a new post.<br/><br/>Multipart supported, refer to <a href="https://deve
 ```python
 import unipile
 from unipile.models.create_post_request import CreatePostRequest
-from unipile.models.post2 import Post2
+from unipile.models.post1 import Post1
 from unipile.rest import ApiException
 from pprint import pprint
 
@@ -436,7 +439,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Post2**](Post2.md)
+[**Post1**](Post1.md)
 
 ### Authorization
 
@@ -452,6 +455,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Default Response |  -  |
+**202** | The resolved draft of a post that is either pending publication or has already been published. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2011,6 +2015,88 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Default Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resolve_post_draft**
+> CreatePost202Response resolve_post_draft(draft_id, account_id)
+
+Resolve a Post Draft
+
+Checks publication once for a draft returned when creating a post. Returns HTTP 200 with a PostDraft containing the published post, HTTP 202 when publication is not yet confirmed, or HTTP 404 if the draft is not found. Currently supported on LinkedIn.
+
+### Example
+
+* Api Key Authentication (apiKey):
+
+```python
+import unipile
+from unipile.models.create_post202_response import CreatePost202Response
+from unipile.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.unipile.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = unipile.Configuration(
+    host = "https://api.unipile.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKey
+configuration.api_key['apiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with unipile.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = unipile.PostsApi(api_client)
+    draft_id = 'draft_id_example' # str | The draft_id returned when creating a post.
+    account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
+
+    try:
+        # Resolve a Post Draft
+        api_response = api_instance.resolve_post_draft(draft_id, account_id)
+        print("The response of PostsApi->resolve_post_draft:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PostsApi->resolve_post_draft: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **draft_id** | **str**| The draft_id returned when creating a post. | 
+ **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
+
+### Return type
+
+[**CreatePost202Response**](CreatePost202Response.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The resolved draft of a post that is either pending publication or has already been published. |  -  |
+**202** | The resolved draft of a post that is either pending publication or has already been published. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

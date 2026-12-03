@@ -1049,7 +1049,7 @@ Name | Type | Description  | Notes
 
 Update a calendar event
 
-Updates the specified calendar by setting the values of the parameters passed. Any parameters not provided will be left unchanged.
+Updates the specified calendar event by setting the values of the parameters passed. Any parameters not provided will be left unchanged.
 
 ### Example
 
