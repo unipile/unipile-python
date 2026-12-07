@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **location** | **str** | Location of the user. | [optional] 
 **muted_until** | **str** | Date and time until when the user is muted.  | [optional] 
 **is_following** | **bool** | Whether the user is followed by the current user. | [optional] 
+**is_follower** | **bool** | Whether the user follows the current user. | [optional] 
 **followers_count** | **float** | Number of followers of the user. | [optional] 
 **following_count** | **float** | Number of users followed by the user. | [optional] 
 **posts_count** | **float** | Number of posts on the profile (if supported by the provider). | [optional] 
