@@ -6,7 +6,7 @@ The people found, as users.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[GetChatsList200ResponseDataInnerParticipantsInnerUser]**](GetChatsList200ResponseDataInnerParticipantsInnerUser.md) |  | 
+**data** | [**List[LinkedIn2ProjectsInnerContributorsInner]**](LinkedIn2ProjectsInnerContributorsInner.md) |  | 
 **total_count** | **float** | Total number of results if supported by the provider. | [optional] 
 **next_cursor** | **str** | Cursor to get the next page of results if supported. Else use &#x60;offset&#x60;. | [optional] 
 

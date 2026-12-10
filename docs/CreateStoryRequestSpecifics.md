@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **instagram** | [**CreateStoryRequestSpecificsAllOfInstagram**](CreateStoryRequestSpecificsAllOfInstagram.md) |  | [optional] 
+**whatsapp** | [**CreateStoryRequestSpecificsAllOfWhatsapp**](CreateStoryRequestSpecificsAllOfWhatsapp.md) |  | [optional] 
 
 ## Example
 
