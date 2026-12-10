@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_relation_request**
-> GetRelationRequestsList200ResponseDataInner create_relation_request(account_id, create_relation_request_request)
+> CreateRelationRequest201Response create_relation_request(account_id, create_relation_request_request)
 
 Send a Relation request
 
@@ -280,8 +280,8 @@ Sends a bi-directional relation request to a user, with an optional message wher
 
 ```python
 import unipile
+from unipile.models.create_relation_request201_response import CreateRelationRequest201Response
 from unipile.models.create_relation_request_request import CreateRelationRequestRequest
-from unipile.models.get_relation_requests_list200_response_data_inner import GetRelationRequestsList200ResponseDataInner
 from unipile.rest import ApiException
 from pprint import pprint
 
@@ -330,7 +330,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetRelationRequestsList200ResponseDataInner**](GetRelationRequestsList200ResponseDataInner.md)
+[**CreateRelationRequest201Response**](CreateRelationRequest201Response.md)
 
 ### Authorization
 
