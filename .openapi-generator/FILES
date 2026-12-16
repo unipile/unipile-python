@@ -187,6 +187,7 @@ docs/EditRecruiterHiringProjectRequest.md
 docs/EditRecruiterJobPostingRequest.md
 docs/EmailFile.md
 docs/EmailsApi.md
+docs/EmojiConfirmation.md
 docs/EncryptedHistory.md
 docs/EncryptedHistoryLastAttempt.md
 docs/EncryptedHistoryOptionsInner.md
@@ -399,6 +400,8 @@ docs/GetUserRelations200ResponseDataInner.md
 docs/GetUserRelations200ResponseDataInnerUser.md
 docs/GlobalAccountAPIKey.md
 docs/GlobalAccountAPIKeyAccess.md
+docs/GoogleMessages.md
+docs/GoogleMessagesConfig.md
 docs/GroupsApi.md
 docs/HostedAuthApi.md
 docs/IMAP.md
@@ -1074,6 +1077,7 @@ test/test_edit_recruiter_hiring_project_request.py
 test/test_edit_recruiter_job_posting_request.py
 test/test_email_file.py
 test/test_emails_api.py
+test/test_emoji_confirmation.py
 test/test_encrypted_history.py
 test/test_encrypted_history_last_attempt.py
 test/test_encrypted_history_options_inner.py
@@ -1286,6 +1290,8 @@ test/test_get_user_relations200_response_data_inner.py
 test/test_get_user_relations200_response_data_inner_user.py
 test/test_global_account_api_key.py
 test/test_global_account_api_key_access.py
+test/test_google_messages.py
+test/test_google_messages_config.py
 test/test_groups_api.py
 test/test_hosted_auth_api.py
 test/test_image.py
@@ -1974,6 +1980,7 @@ unipile/models/edit_recruiter_hiring_project200_response.py
 unipile/models/edit_recruiter_hiring_project_request.py
 unipile/models/edit_recruiter_job_posting_request.py
 unipile/models/email_file.py
+unipile/models/emoji_confirmation.py
 unipile/models/encrypted_history.py
 unipile/models/encrypted_history_last_attempt.py
 unipile/models/encrypted_history_options_inner.py
@@ -2185,6 +2192,8 @@ unipile/models/get_user_relations200_response_data_inner.py
 unipile/models/get_user_relations200_response_data_inner_user.py
 unipile/models/global_account_api_key.py
 unipile/models/global_account_api_key_access.py
+unipile/models/google_messages.py
+unipile/models/google_messages_config.py
 unipile/models/image.py
 unipile/models/image1.py
 unipile/models/image1_size.py
