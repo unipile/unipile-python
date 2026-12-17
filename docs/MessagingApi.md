@@ -975,7 +975,7 @@ List Inbox Chats
 Returns a list of account's chats from a specific inbox.
       The chats are returned sorted by their last message date, with the most recent appearing first.
       Filters are applied with an AND logic if supported by the provider.
-      For LinkedIn Classic, Company and Sales Navigator inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter supports after using last activity time with offset pagination; repeat the same after on each page. Recruiter does not support before.
+      For LinkedIn inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter also accepts an initial offset and supports after, but does not support before.
       For Telegram, use cursor-based pagination; offset-based pagination is not supported. The before and after filters use the last message date.
       A filtered page may be short or empty and still contain a next_cursor. Continue with that cursor until no next_cursor is returned.
       
@@ -1409,7 +1409,7 @@ Name | Type | Description  | Notes
 List all Chat Messages
 
 Returns a list of messages in a chat. The messages are returned sorted by their timestamp, with the most recent appearing first.
-      LinkedIn Classic and Company continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter uses offset pagination and does not support before.
+      LinkedIn continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter and Sales Navigator also accept an initial offset. Recruiter does not support before.
 
 ### Example
 

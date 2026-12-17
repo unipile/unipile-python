@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **content_relation** | [**ContentRelation**](ContentRelation.md) |  | [optional] 
 **reactions_counter** | [**List[MessageReactionsCounterInner]**](MessageReactionsCounterInner.md) | A list of reactions to the element. | 
 **sender** | [**MessageSender**](MessageSender.md) |  | [optional] 
-**provider** | **str** | The provider&#39;s of the Account.     - &#x60;mock&#x60; is mock.     - &#x60;whatsapp&#x60; is WhatsApp.     - &#x60;linkedin&#x60; is LinkedIn.     - &#x60;instagram&#x60; is Instagram.     - &#x60;facebook&#x60; is Facebook.     - &#x60;google&#x60; is Google.     - &#x60;outlook&#x60; is Outlook.     - &#x60;telegram&#x60; is Telegram.     - &#x60;imap&#x60; is IMAP. | 
+**provider** | **str** | The provider&#39;s of the Account.     - &#x60;mock&#x60; is mock.     - &#x60;whatsapp&#x60; is WhatsApp.     - &#x60;linkedin&#x60; is LinkedIn.     - &#x60;instagram&#x60; is Instagram.     - &#x60;facebook&#x60; is Facebook.     - &#x60;google_messages&#x60; is Google Messages.     - &#x60;google&#x60; is Google.     - &#x60;outlook&#x60; is Outlook.     - &#x60;telegram&#x60; is Telegram.     - &#x60;imap&#x60; is IMAP. | 
 **attachments** | [**List[MessageQuotedAttachmentsInner]**](MessageQuotedAttachmentsInner.md) | List of message attachments. | 
 **hyperlinks** | [**List[MessageHyperlinksInner]**](MessageHyperlinksInner.md) | List of message hyperlinks. | 
 **mentions** | [**List[MessageMentionsInner]**](MessageMentionsInner.md) | List of the users mentioned in the message body. A mention the provider delivered as plain text is not listed. | 
