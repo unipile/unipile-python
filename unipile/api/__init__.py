@@ -19,5 +19,6 @@ from unipile.api.scopes_api import ScopesApi
 from unipile.api.social_events_api import SocialEventsApi
 from unipile.api.users_api import UsersApi
 from unipile.api.webhooks_api import WebhooksApi
+from unipile.api.whats_app_api import WhatsAppApi
 from unipile.api.default_api import DefaultApi
 
