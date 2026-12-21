@@ -74,7 +74,7 @@ Method | HTTP request | Description
 
 
 # **browse_sales_account_list**
-> AccountList browse_sales_account_list(list_id, account_id, offset=offset, limit=limit, browse_sales_account_list_request=browse_sales_account_list_request)
+> AccountList browse_sales_account_list(list_id, account_id, offset=offset, limit=limit, cursor=cursor, browse_sales_account_list_request=browse_sales_account_list_request)
 
 Browse an Account List
 
@@ -116,11 +116,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     browse_sales_account_list_request = unipile.BrowseSalesAccountListRequest() # BrowseSalesAccountListRequest |  (optional)
 
     try:
         # Browse an Account List
-        api_response = api_instance.browse_sales_account_list(list_id, account_id, offset=offset, limit=limit, browse_sales_account_list_request=browse_sales_account_list_request)
+        api_response = api_instance.browse_sales_account_list(list_id, account_id, offset=offset, limit=limit, cursor=cursor, browse_sales_account_list_request=browse_sales_account_list_request)
         print("The response of LinkedInApi->browse_sales_account_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -138,6 +139,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **browse_sales_account_list_request** | [**BrowseSalesAccountListRequest**](BrowseSalesAccountListRequest.md)|  | [optional] 
 
 ### Return type
@@ -162,7 +164,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **browse_sales_lead_list**
-> LeadList browse_sales_lead_list(list_id, account_id, offset=offset, limit=limit, browse_sales_lead_list_request=browse_sales_lead_list_request)
+> LeadList browse_sales_lead_list(list_id, account_id, offset=offset, limit=limit, cursor=cursor, browse_sales_lead_list_request=browse_sales_lead_list_request)
 
 Browse a Lead List
 
@@ -204,11 +206,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     browse_sales_lead_list_request = unipile.BrowseSalesLeadListRequest() # BrowseSalesLeadListRequest |  (optional)
 
     try:
         # Browse a Lead List
-        api_response = api_instance.browse_sales_lead_list(list_id, account_id, offset=offset, limit=limit, browse_sales_lead_list_request=browse_sales_lead_list_request)
+        api_response = api_instance.browse_sales_lead_list(list_id, account_id, offset=offset, limit=limit, cursor=cursor, browse_sales_lead_list_request=browse_sales_lead_list_request)
         print("The response of LinkedInApi->browse_sales_lead_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -226,6 +229,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **browse_sales_lead_list_request** | [**BrowseSalesLeadListRequest**](BrowseSalesLeadListRequest.md)|  | [optional] 
 
 ### Return type
@@ -1330,7 +1334,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_classic_applicants**
-> GetClassicApplicants200Response get_classic_applicants(job_id, account_id, offset=offset, limit=limit, get_classic_applicants_request=get_classic_applicants_request)
+> GetClassicApplicants200Response get_classic_applicants(job_id, account_id, offset=offset, limit=limit, cursor=cursor, get_classic_applicants_request=get_classic_applicants_request)
 
 List Job Posting Applicants
 
@@ -1372,11 +1376,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     get_classic_applicants_request = unipile.GetClassicApplicantsRequest() # GetClassicApplicantsRequest |  (optional)
 
     try:
         # List Job Posting Applicants
-        api_response = api_instance.get_classic_applicants(job_id, account_id, offset=offset, limit=limit, get_classic_applicants_request=get_classic_applicants_request)
+        api_response = api_instance.get_classic_applicants(job_id, account_id, offset=offset, limit=limit, cursor=cursor, get_classic_applicants_request=get_classic_applicants_request)
         print("The response of LinkedInApi->get_classic_applicants:\n")
         pprint(api_response)
     except Exception as e:
@@ -1394,6 +1399,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **get_classic_applicants_request** | [**GetClassicApplicantsRequest**](GetClassicApplicantsRequest.md)|  | [optional] 
 
 ### Return type
@@ -1665,7 +1671,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_classic_search_parameters**
-> SearchParametersList1 get_classic_search_parameters(type, keywords, account_id, offset=offset, limit=limit)
+> SearchParametersList1 get_classic_search_parameters(type, keywords, account_id, offset=offset, limit=limit, cursor=cursor)
 
 List Search Parameters
 
@@ -1707,10 +1713,11 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # List Search Parameters
-        api_response = api_instance.get_classic_search_parameters(type, keywords, account_id, offset=offset, limit=limit)
+        api_response = api_instance.get_classic_search_parameters(type, keywords, account_id, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_classic_search_parameters:\n")
         pprint(api_response)
     except Exception as e:
@@ -1729,6 +1736,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -2335,7 +2343,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_recruiter_hiring_project_list**
-> GetRecruiterHiringProjectList200Response get_recruiter_hiring_project_list(account_id, status=status, sort_by=sort_by, keywords=keywords, offset=offset, limit=limit)
+> GetRecruiterHiringProjectList200Response get_recruiter_hiring_project_list(account_id, status=status, sort_by=sort_by, keywords=keywords, offset=offset, limit=limit, cursor=cursor)
 
 List Projects
 
@@ -2378,10 +2386,11 @@ with unipile.ApiClient(configuration) as api_client:
     keywords = 'keywords_example' # str | A keyword or group of keywords to filter projects by name. (optional)
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # List Projects
-        api_response = api_instance.get_recruiter_hiring_project_list(account_id, status=status, sort_by=sort_by, keywords=keywords, offset=offset, limit=limit)
+        api_response = api_instance.get_recruiter_hiring_project_list(account_id, status=status, sort_by=sort_by, keywords=keywords, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_recruiter_hiring_project_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -2401,6 +2410,7 @@ Name | Type | Description  | Notes
  **keywords** | **str**| A keyword or group of keywords to filter projects by name. | [optional] 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -2669,7 +2679,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_recruiter_job_posting_list**
-> GetRecruiterJobPostingList200Response get_recruiter_job_posting_list(account_id, state=state, sort_by=sort_by, location=location, job_poster=job_poster, contract=contract, workplace_type=workplace_type, offset=offset, limit=limit)
+> GetRecruiterJobPostingList200Response get_recruiter_job_posting_list(account_id, state=state, sort_by=sort_by, location=location, job_poster=job_poster, contract=contract, workplace_type=workplace_type, offset=offset, limit=limit, cursor=cursor)
 
 List Job Postings
 
@@ -2715,10 +2725,11 @@ with unipile.ApiClient(configuration) as api_client:
     workplace_type = ['workplace_type_example'] # List[str] | A list of workplace types.    Native filter : Workplace type    (optional)
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # List Job Postings
-        api_response = api_instance.get_recruiter_job_posting_list(account_id, state=state, sort_by=sort_by, location=location, job_poster=job_poster, contract=contract, workplace_type=workplace_type, offset=offset, limit=limit)
+        api_response = api_instance.get_recruiter_job_posting_list(account_id, state=state, sort_by=sort_by, location=location, job_poster=job_poster, contract=contract, workplace_type=workplace_type, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_recruiter_job_posting_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -2741,6 +2752,7 @@ Name | Type | Description  | Notes
  **workplace_type** | [**List[str]**](str.md)| A list of workplace types.    Native filter : Workplace type    | [optional] 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -2931,7 +2943,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_recruiter_search_parameters**
-> SearchParametersList1 get_recruiter_search_parameters(account_id, offset=offset, limit=limit, get_recruiter_search_parameters_request=get_recruiter_search_parameters_request)
+> SearchParametersList1 get_recruiter_search_parameters(account_id, offset=offset, limit=limit, cursor=cursor, get_recruiter_search_parameters_request=get_recruiter_search_parameters_request)
 
 List Search Parameters
 
@@ -2972,11 +2984,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     get_recruiter_search_parameters_request = unipile.GetRecruiterSearchParametersRequest() # GetRecruiterSearchParametersRequest |  (optional)
 
     try:
         # List Search Parameters
-        api_response = api_instance.get_recruiter_search_parameters(account_id, offset=offset, limit=limit, get_recruiter_search_parameters_request=get_recruiter_search_parameters_request)
+        api_response = api_instance.get_recruiter_search_parameters(account_id, offset=offset, limit=limit, cursor=cursor, get_recruiter_search_parameters_request=get_recruiter_search_parameters_request)
         print("The response of LinkedInApi->get_recruiter_search_parameters:\n")
         pprint(api_response)
     except Exception as e:
@@ -2993,6 +3006,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **get_recruiter_search_parameters_request** | [**GetRecruiterSearchParametersRequest**](GetRecruiterSearchParametersRequest.md)|  | [optional] 
 
 ### Return type
@@ -3193,7 +3207,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_sales_account_lists**
-> GetSalesAccountLists200Response get_sales_account_lists(account_id, offset=offset, limit=limit)
+> GetSalesAccountLists200Response get_sales_account_lists(account_id, offset=offset, limit=limit, cursor=cursor)
 
 Get Accounts Lists
 
@@ -3233,10 +3247,11 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # Get Accounts Lists
-        api_response = api_instance.get_sales_account_lists(account_id, offset=offset, limit=limit)
+        api_response = api_instance.get_sales_account_lists(account_id, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_sales_account_lists:\n")
         pprint(api_response)
     except Exception as e:
@@ -3253,6 +3268,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -3276,7 +3292,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_sales_lead_lists**
-> GetSalesLeadLists200Response get_sales_lead_lists(account_id, offset=offset, limit=limit)
+> GetSalesLeadLists200Response get_sales_lead_lists(account_id, offset=offset, limit=limit, cursor=cursor)
 
 Get Leads Lists
 
@@ -3316,10 +3332,11 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # Get Leads Lists
-        api_response = api_instance.get_sales_lead_lists(account_id, offset=offset, limit=limit)
+        api_response = api_instance.get_sales_lead_lists(account_id, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_sales_lead_lists:\n")
         pprint(api_response)
     except Exception as e:
@@ -3336,6 +3353,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -3359,7 +3377,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_sales_search_parameters**
-> SearchParametersList1 get_sales_search_parameters(type, account_id, keywords=keywords, offset=offset, limit=limit)
+> SearchParametersList1 get_sales_search_parameters(type, account_id, keywords=keywords, offset=offset, limit=limit, cursor=cursor)
 
 List Search Parameters
 
@@ -3401,10 +3419,11 @@ with unipile.ApiClient(configuration) as api_client:
     keywords = 'keywords_example' # str | A keyword or group of keywords to filter results. (optional)
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # List Search Parameters
-        api_response = api_instance.get_sales_search_parameters(type, account_id, keywords=keywords, offset=offset, limit=limit)
+        api_response = api_instance.get_sales_search_parameters(type, account_id, keywords=keywords, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->get_sales_search_parameters:\n")
         pprint(api_response)
     except Exception as e:
@@ -3423,6 +3442,7 @@ Name | Type | Description  | Notes
  **keywords** | **str**| A keyword or group of keywords to filter results. | [optional] 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -3446,7 +3466,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_classic_user_job_postings**
-> ListClassicUserJobPostings200Response list_classic_user_job_postings(state, account_id, offset=offset, limit=limit)
+> ListClassicUserJobPostings200Response list_classic_user_job_postings(state, account_id, offset=offset, limit=limit, cursor=cursor)
 
 List User Job Postings
 
@@ -3487,10 +3507,11 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # List User Job Postings
-        api_response = api_instance.list_classic_user_job_postings(state, account_id, offset=offset, limit=limit)
+        api_response = api_instance.list_classic_user_job_postings(state, account_id, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->list_classic_user_job_postings:\n")
         pprint(api_response)
     except Exception as e:
@@ -3508,6 +3529,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
@@ -3702,7 +3724,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **perform_classic_jobs_search**
-> JobsSearchResults1 perform_classic_jobs_search(account_id, offset=offset, limit=limit, perform_classic_jobs_search_request=perform_classic_jobs_search_request)
+> JobsSearchResults1 perform_classic_jobs_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_classic_jobs_search_request=perform_classic_jobs_search_request)
 
 Perform Jobs Search
 
@@ -3743,11 +3765,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     perform_classic_jobs_search_request = unipile.PerformClassicJobsSearchRequest() # PerformClassicJobsSearchRequest |  (optional)
 
     try:
         # Perform Jobs Search
-        api_response = api_instance.perform_classic_jobs_search(account_id, offset=offset, limit=limit, perform_classic_jobs_search_request=perform_classic_jobs_search_request)
+        api_response = api_instance.perform_classic_jobs_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_classic_jobs_search_request=perform_classic_jobs_search_request)
         print("The response of LinkedInApi->perform_classic_jobs_search:\n")
         pprint(api_response)
     except Exception as e:
@@ -3764,6 +3787,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **perform_classic_jobs_search_request** | [**PerformClassicJobsSearchRequest**](PerformClassicJobsSearchRequest.md)|  | [optional] 
 
 ### Return type
@@ -3999,7 +4023,7 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     perform_classic_search_from_url_request = unipile.PerformClassicSearchFromUrlRequest() # PerformClassicSearchFromUrlRequest | 
     offset = 56 # int | An offset used for pagination. (optional)
-    limit = 3.4 # float | The maximum number of items to return. Sales Navigator and Recruiter support up to 100 results. For Classic searches, People and Companies are limited to 10 results per page, while Jobs are limited to 50. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49. (optional)
+    limit = 56 # int | The maximum number of items to return. People and Companies searches are limited to 10 results per page, while Jobs are limited to 100. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49. (optional)
     cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
@@ -4021,7 +4045,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **perform_classic_search_from_url_request** | [**PerformClassicSearchFromUrlRequest**](PerformClassicSearchFromUrlRequest.md)|  | 
  **offset** | **int**| An offset used for pagination. | [optional] 
- **limit** | **float**| The maximum number of items to return. Sales Navigator and Recruiter support up to 100 results. For Classic searches, People and Companies are limited to 10 results per page, while Jobs are limited to 50. Post searches default to 3 results, matching LinkedIn&#39;s UI, but the limit can technically be increased up to 49. | [optional] 
+ **limit** | **int**| The maximum number of items to return. People and Companies searches are limited to 10 results per page, while Jobs are limited to 100. Post searches default to 3 results, matching LinkedIn&#39;s UI, but the limit can technically be increased up to 49. | [optional] 
  **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
@@ -4306,7 +4330,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **perform_sales_companies_search**
-> CompaniesSearch1 perform_sales_companies_search(account_id, offset=offset, limit=limit, perform_sales_companies_search_request=perform_sales_companies_search_request)
+> CompaniesSearch1 perform_sales_companies_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_sales_companies_search_request=perform_sales_companies_search_request)
 
 Perform Companies Search
 
@@ -4347,11 +4371,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     perform_sales_companies_search_request = unipile.PerformSalesCompaniesSearchRequest() # PerformSalesCompaniesSearchRequest |  (optional)
 
     try:
         # Perform Companies Search
-        api_response = api_instance.perform_sales_companies_search(account_id, offset=offset, limit=limit, perform_sales_companies_search_request=perform_sales_companies_search_request)
+        api_response = api_instance.perform_sales_companies_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_sales_companies_search_request=perform_sales_companies_search_request)
         print("The response of LinkedInApi->perform_sales_companies_search:\n")
         pprint(api_response)
     except Exception as e:
@@ -4368,6 +4393,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **perform_sales_companies_search_request** | [**PerformSalesCompaniesSearchRequest**](PerformSalesCompaniesSearchRequest.md)|  | [optional] 
 
 ### Return type
@@ -4392,7 +4418,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **perform_sales_people_search**
-> PeopleSearch2 perform_sales_people_search(account_id, offset=offset, limit=limit, perform_sales_people_search_request=perform_sales_people_search_request)
+> PeopleSearch2 perform_sales_people_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_sales_people_search_request=perform_sales_people_search_request)
 
 Perform People Search
 
@@ -4433,11 +4459,12 @@ with unipile.ApiClient(configuration) as api_client:
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 25 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 25)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
     perform_sales_people_search_request = unipile.PerformSalesPeopleSearchRequest() # PerformSalesPeopleSearchRequest |  (optional)
 
     try:
         # Perform People Search
-        api_response = api_instance.perform_sales_people_search(account_id, offset=offset, limit=limit, perform_sales_people_search_request=perform_sales_people_search_request)
+        api_response = api_instance.perform_sales_people_search(account_id, offset=offset, limit=limit, cursor=cursor, perform_sales_people_search_request=perform_sales_people_search_request)
         print("The response of LinkedInApi->perform_sales_people_search:\n")
         pprint(api_response)
     except Exception as e:
@@ -4454,6 +4481,7 @@ Name | Type | Description  | Notes
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 25]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
  **perform_sales_people_search_request** | [**PerformSalesPeopleSearchRequest**](PerformSalesPeopleSearchRequest.md)|  | [optional] 
 
 ### Return type
@@ -4478,7 +4506,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **perform_sales_search_from_url**
-> PerformSalesSearchFromUrl200Response perform_sales_search_from_url(account_id, perform_classic_search_from_url_request, offset=offset, limit=limit)
+> PerformSalesSearchFromUrl200Response perform_sales_search_from_url(account_id, perform_classic_search_from_url_request, offset=offset, limit=limit, cursor=cursor)
 
 Perform Search from URL
 
@@ -4520,10 +4548,11 @@ with unipile.ApiClient(configuration) as api_client:
     perform_classic_search_from_url_request = unipile.PerformClassicSearchFromUrlRequest() # PerformClassicSearchFromUrlRequest | 
     offset = 56 # int | An offset used for pagination. (optional)
     limit = 10 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 10)
+    cursor = 'cursor_example' # str | A cursor used for pagination. Use `next_cursor` given by the previous page of the list. (optional)
 
     try:
         # Perform Search from URL
-        api_response = api_instance.perform_sales_search_from_url(account_id, perform_classic_search_from_url_request, offset=offset, limit=limit)
+        api_response = api_instance.perform_sales_search_from_url(account_id, perform_classic_search_from_url_request, offset=offset, limit=limit, cursor=cursor)
         print("The response of LinkedInApi->perform_sales_search_from_url:\n")
         pprint(api_response)
     except Exception as e:
@@ -4541,6 +4570,7 @@ Name | Type | Description  | Notes
  **perform_classic_search_from_url_request** | [**PerformClassicSearchFromUrlRequest**](PerformClassicSearchFromUrlRequest.md)|  | 
  **offset** | **int**| An offset used for pagination. | [optional] 
  **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 10]
+ **cursor** | **str**| A cursor used for pagination. Use &#x60;next_cursor&#x60; given by the previous page of the list. | [optional] 
 
 ### Return type
 
