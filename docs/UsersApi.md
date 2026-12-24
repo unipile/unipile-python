@@ -1023,7 +1023,7 @@ Name | Type | Description  | Notes
 
 List Followers of a User
 
-Returns a list of followers of the specified User. Set `me` as `user_id` to specify the owner of the connected account.
+Lists followers of a user or the connected account (`me`). On LinkedIn, pass a numeric company page ID to list member followers. LinkedIn returns a 403 if the account lacks access. Continue while `next_cursor` is present, even if a page contains no visible profiles.
 
 ### Example
 
@@ -1056,7 +1056,7 @@ configuration.api_key['apiKey'] = os.environ["API_KEY"]
 with unipile.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = unipile.UsersApi(api_client)
-    user_id = 'user_id_example' # str | The ID of the User to get the followers from. Use `me` to get the followers of the account owner.
+    user_id = 'user_id_example' # str | The user ID, a supported company page ID, or `me` for the connected account.
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     offset = 56 # int | An offset used for pagination, if supported by the provider, else use `cursor`. (optional)
     cursor = 'cursor_example' # str | A cursor used for pagination. If supported by the provider, use `next_cursor` given by the previous page of the list, else use `offset`. (optional)
@@ -1078,7 +1078,7 @@ with unipile.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **user_id** | **str**| The ID of the User to get the followers from. Use &#x60;me&#x60; to get the followers of the account owner. | 
+ **user_id** | **str**| The user ID, a supported company page ID, or &#x60;me&#x60; for the connected account. | 
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **offset** | **int**| An offset used for pagination, if supported by the provider, else use &#x60;cursor&#x60;. | [optional] 
  **cursor** | **str**| A cursor used for pagination. If supported by the provider, use &#x60;next_cursor&#x60; given by the previous page of the list, else use &#x60;offset&#x60;. | [optional] 

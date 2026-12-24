@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **object** | **str** |  | 
 **id** | **str** |  | 
 **application_id** | **str** |  | 
+**account_scope_id** | **str** | Scope that bounds the destination when linked to a Scope. | [optional] 
 **account_ids** | **List[str]** |  | 
 **account_targets** | [**List[ListWebhookEndpoints200ResponseDataInnerAccountTargetsInner]**](ListWebhookEndpoints200ResponseDataInnerAccountTargetsInner.md) |  | 
 

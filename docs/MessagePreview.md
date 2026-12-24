@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **text** | **str** | The text content of the message. | 
 **sender_display_name** | **str** | The display name of the sender of the message. | [optional] 
 **is_sender** | **bool** | Is the message sent by the current user. | [optional] 
+**attachments** | [**List[AttachmentPreview]**](AttachmentPreview.md) | Type of each attachment of the message (a voice note is an &#x60;audio&#x60; attachment with &#x60;voice_note: true&#x60;). Absent when the provider does not expose them in the preview. | [optional] 
 
 ## Example
 

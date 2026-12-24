@@ -545,7 +545,8 @@ Name | Type | Description  | Notes
 Get a Chat
 
 Retrieves a Chat object.
-      LIMITATIONS: On WhatsApp, the conversations in a community have `type=group`. Their `community_id` identifies the community in the Communities API, and `specifics.community_role` is `announcement_group` or `group_chat`.
+      LIMITATIONS: On WhatsApp, the conversations in a community have `type=group`. Their `community_id` identifies the community in the Communities API, and `specifics.community_role` is `announcement_group` or `group_chat`. On Facebook, Marketplace conversations have `MARKETPLACE` in `folders` and are also listed by the `MARKETPLACE` inbox.
+      When Facebook supplies a listing banner, `specifics.marketplace_listing` contains the listing ID (`id`), its link (`url`) and its availability (`is_available`). The title and formatted price are optional. Sold, removed or deleted listings omit `price`. The chat omits the listing when Facebook supplies no listing link.
       
 
 ### Example
@@ -791,7 +792,7 @@ List all Chats
 Returns a list of account's chats, whatever the inbox they belong to. The chats are returned sorted by their last message date, with the most recent appearing first.
       You might want to use the <a href="https://developer.unipile.com/v2.0/reference/getinboxchatslist">List inbox Chats</a> instead if not supported by the provider.
       Filters are applied with an AND logic if supported by the provider.
-      LIMITATIONS: On WhatsApp, the conversations in a community have `type=group`. Their `community_id` identifies the community in the Communities API, and `specifics.community_role` is `announcement_group` or `group_chat`.
+      LIMITATIONS: On WhatsApp, the conversations in a community have `type=group`. Their `community_id` identifies the community in the Communities API, and `specifics.community_role` is `announcement_group` or `group_chat`. On Facebook, Marketplace conversations have `MARKETPLACE` in `folders` and are also listed by the `MARKETPLACE` inbox.
       
 
 ### Example
@@ -975,8 +976,9 @@ List Inbox Chats
 Returns a list of account's chats from a specific inbox.
       The chats are returned sorted by their last message date, with the most recent appearing first.
       Filters are applied with an AND logic if supported by the provider.
-      For LinkedIn Classic, Company and Sales Navigator inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter supports after using last activity time with offset pagination; repeat the same after on each page. Recruiter does not support before.
+      For LinkedIn inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter also accepts an initial offset and supports after, but does not support before.
       For Telegram, use cursor-based pagination; offset-based pagination is not supported. The before and after filters use the last message date.
+      On Facebook, the `MARKETPLACE` inbox lists active Marketplace chats by default. Set `is_archived=true` to list archived Marketplace chats instead.
       A filtered page may be short or empty and still contain a next_cursor. Continue with that cursor until no next_cursor is returned.
       
 
@@ -1150,7 +1152,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_message**
-> GetMessage200Response get_message(chat_id, message_id, account_id)
+> GetMessagesList200ResponseDataInner get_message(chat_id, message_id, account_id)
 
 Get a Message
 
@@ -1162,7 +1164,7 @@ Retrieves a message object.
 
 ```python
 import unipile
-from unipile.models.get_message200_response import GetMessage200Response
+from unipile.models.get_messages_list200_response_data_inner import GetMessagesList200ResponseDataInner
 from unipile.rest import ApiException
 from pprint import pprint
 
@@ -1213,7 +1215,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetMessage200Response**](GetMessage200Response.md)
+[**GetMessagesList200ResponseDataInner**](GetMessagesList200ResponseDataInner.md)
 
 ### Authorization
 
@@ -1409,7 +1411,7 @@ Name | Type | Description  | Notes
 List all Chat Messages
 
 Returns a list of messages in a chat. The messages are returned sorted by their timestamp, with the most recent appearing first.
-      LinkedIn Classic and Company continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter uses offset pagination and does not support before.
+      LinkedIn continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter and Sales Navigator also accept an initial offset. Recruiter does not support before.
 
 ### Example
 
@@ -2514,7 +2516,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **star_message**
-> GetMessage200Response star_message(chat_id, message_id, account_id, star_message_request)
+> GetMessagesList200ResponseDataInner star_message(chat_id, message_id, account_id, star_message_request)
 
 Star a Message
 
@@ -2526,7 +2528,7 @@ Stars or unstars a message, if supported by the provider. This state is private 
 
 ```python
 import unipile
-from unipile.models.get_message200_response import GetMessage200Response
+from unipile.models.get_messages_list200_response_data_inner import GetMessagesList200ResponseDataInner
 from unipile.models.star_message_request import StarMessageRequest
 from unipile.rest import ApiException
 from pprint import pprint
@@ -2580,7 +2582,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetMessage200Response**](GetMessage200Response.md)
+[**GetMessagesList200ResponseDataInner**](GetMessagesList200ResponseDataInner.md)
 
 ### Authorization
 
@@ -2690,7 +2692,8 @@ Start a Chat from Inbox
 
 Starts a new 1to1 or group chat in the given inbox by sending the first message.
       Use <a href="https://developer.unipile.com/v2.0/reference/sendmessage">Send a Message</a> if a conversation already exist with the wanted user(s).
-      Use <a href="https://developer.unipile.com/v2.0/reference/startchat">Start a Chat</a> instead if the provider does not use the inbox concept.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
+      Use <a href="https://developer.unipile.com/v2.0/reference/startchat">Start a Chat</a> instead if the provider does not use the inbox concept.
+      LIMITATIONS: On Facebook, a chat can only be started in the `INBOX` inbox.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
 
 ### Example
 

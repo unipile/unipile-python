@@ -1,15 +1,19 @@
 # WhatsApp1InteractiveButtonsInner
 
+Button offered or selected in a WhatsApp message.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** |  | 
+**type** | **str** | Action associated with the button. Unrecognized actions use native_flow. | 
 **id** | **str** | Provider button identifier, when available. | [optional] 
 **text** | **str** | Button label, when available. | [optional] 
-**url** | **str** | The text content of the message, when available. | [optional] 
-**phone_number** | **str** | The text content of the message, when available. | [optional] 
+**url** | **str** | Destination of a link button. | [optional] 
+**phone_number** | **str** | Number associated with a call button. | [optional] 
+**code** | **str** | Value offered by a copy button. | [optional] 
+**sections** | [**List[WhatsApp1InteractiveButtonsInnerSectionsInner]**](WhatsApp1InteractiveButtonsInnerSectionsInner.md) | Sections of a single-choice menu. | [optional] 
+**card_index** | **int** | Index of the selected carousel card. | [optional] 
 **name** | **str** | Native flow action name. Unknown actions are not interpreted. | [optional] 
 
 ## Example

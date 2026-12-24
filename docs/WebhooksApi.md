@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create a Webhook Endpoint
 
-Creates a new webhook endpoint.
+A scoped key creates a shared destination in its own Scope. Service keys may choose a Scope or create an application destination. Scope destinations survive key rotation and are removed with the Scope.
 
 ### Example
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 Delete a Webhook Endpoint
 
-Deletes a webhook endpoint by ID.
+Deletes a destination. Scoped keys can delete only shared destinations in their own Scope.
 
 ### Example
 
@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 
 Get a Webhook Endpoint
 
-Retrieves a webhook endpoint by ID.
+Retrieves the destination and signing secret. Scoped keys can read only shared destinations in their own Scope.
 
 ### Example
 
@@ -347,11 +347,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_webhook_endpoints**
-> ListWebhookEndpoints200Response list_webhook_endpoints(offset=offset, limit=limit)
+> ListWebhookEndpoints200Response list_webhook_endpoints(account_scope_id=account_scope_id, offset=offset, limit=limit)
 
 List all Webhook Endpoints
 
-Returns a list of all Webhook Endpoints associated with the current Application.
+Lists destinations available to this key. Scoped keys see only shared destinations in their own Scope, including signing secrets.
 
 ### Example
 
@@ -384,12 +384,13 @@ configuration.api_key['apiKey'] = os.environ["API_KEY"]
 with unipile.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = unipile.WebhooksApi(api_client)
+    account_scope_id = 'account_scope_id_example' # str | Return only webhook destinations assigned to this Scope. (optional)
     offset = 'offset_example' # str | An offset used for pagination. (optional)
     limit = '20' # str | The limit of items to be returned. (optional) (default to '20')
 
     try:
         # List all Webhook Endpoints
-        api_response = api_instance.list_webhook_endpoints(offset=offset, limit=limit)
+        api_response = api_instance.list_webhook_endpoints(account_scope_id=account_scope_id, offset=offset, limit=limit)
         print("The response of WebhooksApi->list_webhook_endpoints:\n")
         pprint(api_response)
     except Exception as e:
@@ -403,6 +404,7 @@ with unipile.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **account_scope_id** | **str**| Return only webhook destinations assigned to this Scope. | [optional] 
  **offset** | **str**| An offset used for pagination. | [optional] 
  **limit** | **str**| The limit of items to be returned. | [optional] [default to &#39;20&#39;]
 
@@ -432,7 +434,7 @@ Name | Type | Description  | Notes
 
 Replay a Webhook Event
 
-Queues a new delivery of a stored event to all currently enabled endpoints listening to this event and matching its account, even after successful delivery. Uses the original event ID and payload, with the current endpoint URL and secret. An optional endpoint_id targets one original endpoint. Deliveries use the normal automatic retries and appear in webhook conversations. Returns 202 when queued; delivery happens asynchronously.
+Queues a new delivery of a stored event to currently enabled application endpoints listening to this event and matching its account, even after successful delivery. Uses the original event ID and payload, with the current endpoint URL and secret. Use endpoint_id to target one original endpoint, including a Scope destination subject to current access checks. Deliveries use the normal automatic retries and appear in webhook conversations. Returns 202 when queued; delivery happens asynchronously.
 
 ### Example
 
@@ -513,7 +515,7 @@ Name | Type | Description  | Notes
 
 Update a Webhook Endpoint
 
-Updates a webhook endpoint by ID.
+Updates a destination without changing its Scope. Scoped keys can update only shared destinations in their own Scope.
 
 ### Example
 
