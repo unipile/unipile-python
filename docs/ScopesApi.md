@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 
 Delete a Scope
 
-Deletes a Scope from the authenticated Application. Accounts and API Keys, including expired keys, must be removed first, except for internal keys belonging to its assigned MCP users. A Scope with assigned MCP users returns a conflict unless revoke_mcp_access=true is supplied. When confirmed, all assigned MCP accesses, their OAuth authorizations and their internal API keys are deleted together with the Scope. The users’ Unipile accounts are preserved.
+Deletes a Scope and its linked webhook destinations from the authenticated Application. Accounts and API Keys, including expired keys, must be removed first, except for internal keys belonging to its assigned MCP users. A Scope with assigned MCP users returns a conflict unless revoke_mcp_access=true is supplied. When confirmed, all assigned MCP accesses, their OAuth authorizations and their internal API keys are deleted together with the Scope. The users’ Unipile accounts are preserved.
 
 ### Example
 

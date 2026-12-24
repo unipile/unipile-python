@@ -130,7 +130,7 @@ with unipile.ApiClient(configuration) as api_client:
     api_instance = unipile.AccountsApi(api_client)
     account_scope_id = unipile.ListAccountsAccountScopeIdParameter() # ListAccountsAccountScopeIdParameter | Filter Accounts by Scope ID, or use `none` to return Accounts without a Scope. (optional)
     status = 'status_example' # str | Filter to return only accounts of the given status. (optional)
-    provider = 'provider_example' # str | Filter to return only accounts of the given provider.         - `mock` is mock.         - `whatsapp` is WhatsApp.         - `linkedin` is LinkedIn.         - `instagram` is Instagram.         - `facebook` is Facebook.         - `google` is Google.         - `outlook` is Outlook.         - `telegram` is Telegram.         - `imap` is IMAP. (optional)
+    provider = 'provider_example' # str | Filter to return only accounts of the given provider.         - `mock` is mock.         - `whatsapp` is WhatsApp.         - `linkedin` is LinkedIn.         - `instagram` is Instagram.         - `facebook` is Facebook.         - `google_messages` is Google Messages.         - `google` is Google.         - `outlook` is Outlook.         - `telegram` is Telegram.         - `imap` is IMAP. (optional)
     search = 'search_example' # str | Filter to return only accounts matching the given search term on `name` or `id`. (optional)
     offset = 'offset_example' # str | A non-negative integer offset used for pagination. (optional)
     limit = '20' # str | A positive integer limit of items to be returned. (optional) (default to '20')
@@ -153,7 +153,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account_scope_id** | [**ListAccountsAccountScopeIdParameter**](.md)| Filter Accounts by Scope ID, or use &#x60;none&#x60; to return Accounts without a Scope. | [optional] 
  **status** | **str**| Filter to return only accounts of the given status. | [optional] 
- **provider** | **str**| Filter to return only accounts of the given provider.         - &#x60;mock&#x60; is mock.         - &#x60;whatsapp&#x60; is WhatsApp.         - &#x60;linkedin&#x60; is LinkedIn.         - &#x60;instagram&#x60; is Instagram.         - &#x60;facebook&#x60; is Facebook.         - &#x60;google&#x60; is Google.         - &#x60;outlook&#x60; is Outlook.         - &#x60;telegram&#x60; is Telegram.         - &#x60;imap&#x60; is IMAP. | [optional] 
+ **provider** | **str**| Filter to return only accounts of the given provider.         - &#x60;mock&#x60; is mock.         - &#x60;whatsapp&#x60; is WhatsApp.         - &#x60;linkedin&#x60; is LinkedIn.         - &#x60;instagram&#x60; is Instagram.         - &#x60;facebook&#x60; is Facebook.         - &#x60;google_messages&#x60; is Google Messages.         - &#x60;google&#x60; is Google.         - &#x60;outlook&#x60; is Outlook.         - &#x60;telegram&#x60; is Telegram.         - &#x60;imap&#x60; is IMAP. | [optional] 
  **search** | **str**| Filter to return only accounts matching the given search term on &#x60;name&#x60; or &#x60;id&#x60;. | [optional] 
  **offset** | **str**| A non-negative integer offset used for pagination. | [optional] 
  **limit** | **str**| A positive integer limit of items to be returned. | [optional] [default to &#39;20&#39;]
@@ -263,7 +263,7 @@ Name | Type | Description  | Notes
 
 Synchronize an Account
 
-Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
+Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp and Google Messages accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
 
 ### Example
 

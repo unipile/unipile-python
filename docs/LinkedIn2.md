@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **recommendations** | [**LinkedIn2Recommendations**](LinkedIn2Recommendations.md) |  | [optional] 
 **interests** | [**LinkedIn2Interests**](LinkedIn2Interests.md) |  | [optional] 
 **throttled_sections** | **List[str]** | A list of sections that are temporary unavailable due to LinkedIn rate limiting. | [optional] 
+**sales_profile_id** | **str** | The full Sales Navigator profile ID, including the token used for profile lookups and InMail. | [optional] 
 **recruiting_profile** | [**LinkedIn2RecruitingProfile**](LinkedIn2RecruitingProfile.md) |  | [optional] 
 
 ## Example

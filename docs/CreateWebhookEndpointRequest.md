@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**account_scope_id** | **str** | Immutable Scope of this destination. A scoped API key inherits its own Scope. With a service key, omit this field to create an application destination. All Account keys in the selected Scope can manage this destination and read its signing secret. | [optional] 
 **trigger_events** | **List[str]** | The events that will trigger the webhook endpoint.       Refer to [Events Types](https://developer.unipile.com/v2.0/reference/event-types-1) to see the list of available values. | 
-**account_ids** | **List[str]** | Restrict the webhook to specific accounts. Leave empty or omit the field to listen to events from every account in the application. | [optional] 
+**account_ids** | **List[str]** | Select accounts within the destination’s Scope or application. An empty or omitted list includes all current and future accounts within that boundary. | [optional] 
 **url** | **str** | The HTTP or HTTPS URL to send the webhook payload to. | 
 **description** | **str** | A description of the webhook endpoint. | [optional] 
 
