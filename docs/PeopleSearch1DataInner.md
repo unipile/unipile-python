@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **network_distance** | [**PeopleSearch1DataInnerNetworkDistance**](PeopleSearch1DataInnerNetworkDistance.md) |  | 
 **can_send_inmail** | **bool** | Whether it is possible to send an inMail to this User. | [optional] 
 **product** | **str** |  | 
+**sales_profile_id** | **str** | The full Sales Navigator profile ID, including the token used for profile lookups and InMail. | [optional] 
 **shared_relations_count** | **float** | The number of relations that you share with the User. | [optional] 
 **summary** | **str** | The summary of the User. | [optional] 
 **has_been_viewed** | **bool** | Whether you have already visited the User&#39;s profile. | 

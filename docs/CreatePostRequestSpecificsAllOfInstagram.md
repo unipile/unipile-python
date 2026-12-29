@@ -7,6 +7,7 @@ Specific options to apply if the provider of the targeted account is Instagram
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **location_id** | **str** | The ID of the location to tag the post with. | [optional] 
+**is_ai_generated** | **bool** | Whether to label the post as AI-generated content. The label cannot be added or removed after publication. Defaults to false. | [optional] 
 
 ## Example
 

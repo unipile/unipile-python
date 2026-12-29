@@ -7,6 +7,7 @@ Object containing provider-specific message data.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **linkedin** | [**SendMessageRequestSpecificsLinkedin**](SendMessageRequestSpecificsLinkedin.md) |  | [optional] 
+**whatsapp** | [**SendMessageRequestSpecificsWhatsapp**](SendMessageRequestSpecificsWhatsapp.md) |  | [optional] 
 
 ## Example
 

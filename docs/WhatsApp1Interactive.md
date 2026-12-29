@@ -1,15 +1,18 @@
 # WhatsApp1Interactive
 
-WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** |  | 
-**title** | **str** | The text content of the message, when available. | [optional] 
-**footer** | **str** | The text content of the message, when available. | [optional] 
-**buttons** | [**List[WhatsApp1InteractiveButtonsInner]**](WhatsApp1InteractiveButtonsInner.md) |  | 
+**type** | **str** | Format of the interactive message. A response represents a selection. | 
+**title** | **str** | Heading above the message text. | [optional] 
+**footer** | **str** | Footer below the message text. | [optional] 
+**buttons** | [**List[WhatsApp1InteractiveButtonsInner]**](WhatsApp1InteractiveButtonsInner.md) | Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button. | 
+**location** | [**WhatsApp1InteractiveLocation**](WhatsApp1InteractiveLocation.md) |  | [optional] 
+**subtitle** | **str** | Secondary heading. | [optional] 
+**cards** | [**List[WhatsApp1InteractiveCardsInner]**](WhatsApp1InteractiveCardsInner.md) | Cards below the message bubble. Card header images and videos appear in attachments in display order. | [optional] 
 **selected_button** | [**WhatsApp1InteractiveSelectedButton**](WhatsApp1InteractiveSelectedButton.md) |  | [optional] 
 
 ## Example

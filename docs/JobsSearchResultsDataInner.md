@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**reference_id** | **str** | The search reference for this job posting, when available. | [optional] 
 **object** | **str** |  | 
 **id** | **str** | The ID of the Job posting. | 
 **title** | **str** | The title of the Job posting. | 

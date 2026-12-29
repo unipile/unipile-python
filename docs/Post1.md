@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **event** | [**PostEvent**](PostEvent.md) |  | [optional] 
 **attachments** | [**List[MessageQuotedAttachmentsInner]**](MessageQuotedAttachmentsInner.md) | List of post attachments. | 
 **analytics** | [**PostAnalytics**](PostAnalytics.md) |  | [optional] 
+**collaborators** | [**List[PostCollaboratorsInner]**](PostCollaboratorsInner.md) | Users or organization pages publicly credited after accepting a collaboration invitation, including co-authors where supported. Excludes the original publisher and pending invitations. Returned when available on an individual post. The id and display_name fields are empty strings when unavailable. | [optional] 
 **is_repost** | **bool** | &#x60;true&#x60; if this post is reposted by someone without quote. Quoted post does not qualify as a repost. | 
 **author** | [**PostAuthor**](PostAuthor.md) |  | 
 **reposted_by** | [**PostRepostedBy**](PostRepostedBy.md) |  | [optional] 

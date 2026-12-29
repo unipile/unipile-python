@@ -1,13 +1,13 @@
 # UniLoginBrowserExtension
 
-Connect the active LinkedIn, Instagram or Facebook browser session through the UniLogin extension. No credentials are submitted in this request.
+Connect the active LinkedIn, Instagram, Facebook or Google Messages browser session through the UniLogin extension. No credentials are submitted in this request.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **provider** | **str** | The provider to connect with UniLogin. | 
-**account_id** | **str** | The existing LinkedIn, Instagram or Facebook Account to reconnect. Omit it to link a new Account. | [optional] 
+**account_id** | **str** | The existing LinkedIn, Instagram, Facebook or Google Messages Account to reconnect. Omit it to link a new Account. | [optional] 
 **account_scope_id** | **str** | The Scope assigned to a newly linked account. Cannot be specified when reconnecting an existing account. | [optional] 
 **state** | **str** | State data sent in the account.add or account.reconnect webhook after completion. | [optional] 
 **config** | [**UniLoginBrowserExtensionConfig**](UniLoginBrowserExtensionConfig.md) |  | [optional] 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **outlook** | [**LinkNewAccountConfigGoogle**](LinkNewAccountConfigGoogle.md) |  | [optional] 
 **linkedin** | [**LinkNewAccountConfigLinkedin**](LinkNewAccountConfigLinkedin.md) |  | [optional] 
 **whatsapp** | [**LinkNewAccountConfigWhatsapp**](LinkNewAccountConfigWhatsapp.md) |  | [optional] 
+**google_messages** | [**GoogleMessagesConfig**](GoogleMessagesConfig.md) |  | [optional] 
 **instagram** | [**Instagram2Config**](Instagram2Config.md) |  | [optional] 
 **facebook** | [**LinkNewAccountConfigFacebook**](LinkNewAccountConfigFacebook.md) |  | [optional] 
 **imap** | [**LinkNewAccountConfigImap**](LinkNewAccountConfigImap.md) |  | [optional] 
