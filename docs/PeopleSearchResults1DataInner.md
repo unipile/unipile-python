@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **network_distance** | **str** | Network distance to a User.       &#x60;SELF&#x60;: Yourself.       &#x60;FIRST_DEGREE&#x60;: 1st degree connection.       &#x60;SECOND_DEGREE&#x60;: 2nd degree connection (connection of a 1st degree).       &#x60;THIRD_DEGREE&#x60;: 3rd degree connection (connection of a 2nd degree).       &#x60;OUT_OF_NETWORK&#x60;: Unreachable user.&#39; | 
 **can_send_inmail** | **bool** | Whether it is possible to send an inMail to this User. | [optional] 
 **product** | **str** |  | 
+**ai_summary** | **str** | An AI-generated summary of how this person matches the search, when available. | [optional] 
 **followers_count** | **float** | The number of the followers of the User. | [optional] 
 **industry** | **str** | The industry to which the User belongs. | [optional] 
 **is_verified** | **bool** | Whether the User has a verified account. | [optional] 

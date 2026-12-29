@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object** | **str** |  | 
 **draft_id** | **str** | Opaque draft identifier returned when creating a post. | 
-**status** | **str** | The publication status of the draft. PUBLISHED: the post is published and returned in &#x60;post&#x60;. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again. | 
+**status** | **str** | The publication status of the draft. PUBLISHED: the post is published and returned in &#x60;post&#x60;. SCHEDULED: the provider accepted publication for a future time. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again. | 
 **post** | [**CreatePost202ResponsePost**](CreatePost202ResponsePost.md) |  | [optional] 
 
 ## Example

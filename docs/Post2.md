@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **attachments** | [**List[MessageQuotedAttachmentsInner]**](MessageQuotedAttachmentsInner.md) | List of post attachments. | 
 **analytics** | [**PostAnalytics**](PostAnalytics.md) |  | [optional] 
 **specifics** | **object** | Object containing provider-specific post data. | [optional] 
+**collaborators** | [**List[PostCollaboratorsInner]**](PostCollaboratorsInner.md) | Users or organization pages publicly credited after accepting a collaboration invitation, including co-authors where supported. Excludes the original publisher and pending invitations. Returned when available on an individual post. The id and display_name fields are empty strings when unavailable. | [optional] 
 **is_repost** | **bool** | &#x60;true&#x60; if this post is reposted by someone without quote. Quoted post does not qualify as a repost. | 
 **reposted_by** | [**Post2RepostedBy**](Post2RepostedBy.md) |  | [optional] 
 **quoted_post** | [**Post2QuotedPost**](Post2QuotedPost.md) |  | [optional] 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Create an API Key
 
-Creates an API key that can access every account or only accounts assigned to one scope. Service API keys cannot be created through this endpoint.
+Creates an API key that can access every account or only accounts assigned to one scope. A scoped key can also manage shared webhook destinations in that Scope and read their signing secrets. Deleting a key does not delete these destinations. Service API keys cannot be created through this endpoint.
 
 ### Example
 

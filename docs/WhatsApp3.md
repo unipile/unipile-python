@@ -1,12 +1,14 @@
 # WhatsApp3
 
-WhatsApp specific dataset for user profiles.
+Start the authentication intent with WhatsApp provider.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**contact_name** | **str** | Name saved by the connected account owner in their WhatsApp address book. | [optional] 
+**provider** | **str** | The provider to authenticate with. | 
+**credentials** | [**WhatsApp3Credentials**](WhatsApp3Credentials.md) |  | 
+**config** | [**WhatsApp3Config**](WhatsApp3Config.md) |  | [optional] 
 
 ## Example
 

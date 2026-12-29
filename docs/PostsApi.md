@@ -4,6 +4,7 @@ All URIs are relative to *https://api.unipile.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**accept_post_collaboration**](PostsApi.md#accept_post_collaboration) | **POST** /v2/{account_id}/posts/{post_id}/collaboration/accept | Accept a Post Collaboration Invitation
 [**add_post_comment**](PostsApi.md#add_post_comment) | **POST** /v2/{account_id}/posts/{post_id}/comments | Add Comment to a Post
 [**add_post_comment_reaction**](PostsApi.md#add_post_comment_reaction) | **POST** /v2/{account_id}/posts/{post_id}/comments/{comment_id}/reactions | Add Reaction to a Comment
 [**add_post_reaction**](PostsApi.md#add_post_reaction) | **POST** /v2/{account_id}/posts/{post_id}/reactions | Add Reaction to a Post
@@ -31,6 +32,87 @@ Method | HTTP request | Description
 [**update_post**](PostsApi.md#update_post) | **PATCH** /v2/{account_id}/posts/{post_id} | Update a Post
 [**update_post_comment**](PostsApi.md#update_post_comment) | **PATCH** /v2/{account_id}/posts/{post_id}/comments/{comment_id} | Update a Comment
 
+
+# **accept_post_collaboration**
+> accept_post_collaboration(post_id, account_id, accept_post_collaboration_request=accept_post_collaboration_request)
+
+Accept a Post Collaboration Invitation
+
+Accepts a pending invitation. Send an empty object for the connected member or specify an administered company page. Acceptance makes the collaborator visible on the post. Currently supported on LinkedIn.
+
+### Example
+
+* Api Key Authentication (apiKey):
+
+```python
+import unipile
+from unipile.models.accept_post_collaboration_request import AcceptPostCollaborationRequest
+from unipile.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.unipile.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = unipile.Configuration(
+    host = "https://api.unipile.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKey
+configuration.api_key['apiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with unipile.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = unipile.PostsApi(api_client)
+    post_id = 'post_id_example' # str | The ID of the Post to retrieve.<br>Use IDs from *Get a Post*, *Create a Post* or *List all User's Posts* methods responses. IDs from LinkedIn Classic post search responses can also be used directly. Use the returned ID unchanged; access and available actions still depend on the post's permissions. Some providers may allow native Post IDs, please refer to Posts integration guides.
+    account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
+    accept_post_collaboration_request = unipile.AcceptPostCollaborationRequest() # AcceptPostCollaborationRequest | The identity accepting the invitation. (optional)
+
+    try:
+        # Accept a Post Collaboration Invitation
+        api_instance.accept_post_collaboration(post_id, account_id, accept_post_collaboration_request=accept_post_collaboration_request)
+    except Exception as e:
+        print("Exception when calling PostsApi->accept_post_collaboration: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **post_id** | **str**| The ID of the Post to retrieve.&lt;br&gt;Use IDs from *Get a Post*, *Create a Post* or *List all User&#39;s Posts* methods responses. IDs from LinkedIn Classic post search responses can also be used directly. Use the returned ID unchanged; access and available actions still depend on the post&#39;s permissions. Some providers may allow native Post IDs, please refer to Posts integration guides. | 
+ **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
+ **accept_post_collaboration_request** | [**AcceptPostCollaborationRequest**](AcceptPostCollaborationRequest.md)| The identity accepting the invitation. | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | The invitation was accepted. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **add_post_comment**
 > AddPostComment201Response add_post_comment(post_id, account_id, add_post_comment_request)
@@ -380,7 +462,7 @@ Name | Type | Description  | Notes
 
 Create a Post
 
-Creates a new post. Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
+Creates a new post. Attaching a web page with link_url, scheduling with scheduled_at, and inviting collaborators with collaborator_ids are currently supported on LinkedIn personal profiles. Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is scheduled or not yet confirmed. For scheduled posts, check the draft after the requested publication time. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again. If HTTP 502 reports an unconfirmed publication without a post or draft ID, check the feed before resubmitting to avoid duplicates.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
 
 ### Example
 

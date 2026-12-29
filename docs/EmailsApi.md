@@ -646,7 +646,7 @@ with unipile.ApiClient(configuration) as api_client:
     api_instance = unipile.EmailsApi(api_client)
     email_id = 'email_id_example' # str | ID of the Email to retrieve.
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
-    meta_only = False # bool | Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. (optional) (default to False)
+    meta_only = False # bool | Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. (optional) (default to False)
 
     try:
         # Get an Email
@@ -666,7 +666,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **email_id** | **str**| ID of the Email to retrieve. | 
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
- **meta_only** | **bool**| Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. | [optional] [default to False]
+ **meta_only** | **bool**| Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. | [optional] [default to False]
 
 ### Return type
 
@@ -888,7 +888,7 @@ with unipile.ApiClient(configuration) as api_client:
     api_instance = unipile.EmailsApi(api_client)
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     q = 'q_example' # str | Full-text search in the email subject and body (case-insensitive, partial match). Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). Combine with `from`, `to`, or `any_email` to narrow by participant address. (optional)
-    meta_only = False # bool | Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. (optional) (default to False)
+    meta_only = False # bool | Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. (optional) (default to False)
     to = 'to_example' # str | Return messages sent to the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
     var_from = 'var_from_example' # str | Return messages sent from the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
     any_email = 'any_email_example' # str | Return messages where at least one of the given comma-separated email addresses appears as a participant (from, to, cc, or bcc). For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
@@ -920,7 +920,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **q** | **str**| Full-text search in the email subject and body (case-insensitive, partial match). Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). Combine with &#x60;from&#x60;, &#x60;to&#x60;, or &#x60;any_email&#x60; to narrow by participant address. | [optional] 
- **meta_only** | **bool**| Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. | [optional] [default to False]
+ **meta_only** | **bool**| Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. | [optional] [default to False]
  **to** | **str**| Return messages sent to the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
  **var_from** | **str**| Return messages sent from the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
  **any_email** | **str**| Return messages where at least one of the given comma-separated email addresses appears as a participant (from, to, cc, or bcc). For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
@@ -1077,7 +1077,7 @@ with unipile.ApiClient(configuration) as api_client:
     folder_id = 'folder_id_example' # str | ID of the Folder to retrieve emails from.
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     q = 'q_example' # str | Full-text search in the email subject and body (case-insensitive, partial match). Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). Combine with `from`, `to`, or `any_email` to narrow by participant address. (optional)
-    meta_only = False # bool | Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. (optional) (default to False)
+    meta_only = False # bool | Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. (optional) (default to False)
     to = 'to_example' # str | Return messages sent to the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
     var_from = 'var_from_example' # str | Return messages sent from the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
     any_email = 'any_email_example' # str | Return messages where at least one of the given comma-separated email addresses appears as a participant (from, to, cc, or bcc). For Outlook, some messages matching this filter may be missing due to a provider limitation. Use `GET /threads/:thread_id` to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). (optional)
@@ -1110,7 +1110,7 @@ Name | Type | Description  | Notes
  **folder_id** | **str**| ID of the Folder to retrieve emails from. | 
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **q** | **str**| Full-text search in the email subject and body (case-insensitive, partial match). Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). Combine with &#x60;from&#x60;, &#x60;to&#x60;, or &#x60;any_email&#x60; to narrow by participant address. | [optional] 
- **meta_only** | **bool**| Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. | [optional] [default to False]
+ **meta_only** | **bool**| Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. | [optional] [default to False]
  **to** | **str**| Return messages sent to the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
  **var_from** | **str**| Return messages sent from the given email address. For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
  **any_email** | **str**| Return messages where at least one of the given comma-separated email addresses appears as a participant (from, to, cc, or bcc). For Outlook, some messages matching this filter may be missing due to a provider limitation. Use &#x60;GET /threads/:thread_id&#x60; to retrieve a specific conversation. Activates search mode: results may be approximate and non-exhaustive (provider-dependent, ~1000 results on Outlook). | [optional] 
@@ -1270,7 +1270,7 @@ with unipile.ApiClient(configuration) as api_client:
     api_instance = unipile.EmailsApi(api_client)
     thread_id = 'thread_id_example' # str | The thread_id returned by an email. Legacy header-derived identifiers containing multiple Message-IDs are accepted using their first reference.
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
-    meta_only = False # bool | Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. (optional) (default to False)
+    meta_only = False # bool | Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. (optional) (default to False)
 
     try:
         # Get a Thread
@@ -1290,7 +1290,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **thread_id** | **str**| The thread_id returned by an email. Legacy header-derived identifiers containing multiple Message-IDs are accepted using their first reference. | 
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
- **meta_only** | **bool**| Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded. | [optional] [default to False]
+ **meta_only** | **bool**| Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded. | [optional] [default to False]
 
 ### Return type
 

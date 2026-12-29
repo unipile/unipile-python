@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **attachments** | [**List[MessageQuotedAttachmentsInner]**](MessageQuotedAttachmentsInner.md) | List of message attachments. | 
 **object** | **str** |  | 
 **sender** | [**GetMessagesList200ResponseDataInnerSender**](GetMessagesList200ResponseDataInnerSender.md) |  | [optional] 
-**specifics** | [**WhatsApp2**](WhatsApp2.md) |  | [optional] 
+**specifics** | [**WhatsApp1**](WhatsApp1.md) |  | [optional] 
 
 ## Example
 
