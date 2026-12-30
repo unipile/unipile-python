@@ -1,5 +1,6 @@
 # PostPreview
 
+The amount of available data may vary depending on the provider.
 
 ## Properties
 
@@ -8,8 +9,9 @@ Name | Type | Description | Notes
 **object** | **str** |  | 
 **id** | **str** | The ID of the post for the provider. | 
 **share_url** | **str** | The URL to share the post. | [optional] 
+**created_at** | **str** | The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ). | [optional] 
 **text** | **str** | The text content of the post. | [optional] 
-**attachments** | [**List[PostPreviewAttachmentsInner]**](PostPreviewAttachmentsInner.md) | Attachments of the parent post (e.g. post image). | [optional] 
+**attachments** | [**List[PostPreviewAttachmentsInner]**](PostPreviewAttachmentsInner.md) | Attachments of the post (e.g. post image). | [optional] 
 **author** | [**PostAuthor**](PostAuthor.md) |  | [optional] 
 
 ## Example
