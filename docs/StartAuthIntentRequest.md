@@ -16,8 +16,9 @@ Name | Type | Description | Notes
 **user_timezone** | **str** | The time zone of the current user can be used on a few specific features (e.g. scheduled actions). Setting it at authentication avoids having to do it on a case-by-case basis later on. | [optional] 
 **user_language** | **str** | Primary browser language captured with the session cookies. | [optional] 
 **user_languages** | **List[str]** | Ordered browser language preferences captured with the session cookies. | [optional] 
-**oauth_callback_redirect_uri** | **str** | The URL to redirect to after the user has authenticated using the Provider&#39;s oAuth screen. | 
+**oauth_callback_redirect_uri** | **str** | The URL to redirect to after the user has authenticated using the Provider&#39;s OAuth screen. | 
 **login_hint** | **str** | Uses the hint to simplify the login flow either by prefilling the email / username / phone number field in the authentication form. | [optional] 
+**mailbox_id** | **str** | The identifier (email address, user principal name, or object ID) of a delegated or shared mailbox to connect instead of the authenticating user’s own mailbox. The user must have delegated access. The Microsoft OAuth configuration must include Mail.Read.Shared or Mail.ReadWrite.Shared, and User.ReadBasic.All. | [optional] 
 **account_scope_id** | **str** | The Scope assigned to a newly linked account. Cannot be specified when reconnecting an existing account. | [optional] 
 **state** | **str** | State data sent in the account.add or account.reconnect webhook after completion. | [optional] 
 **account_id** | **str** | The existing LinkedIn, Instagram, Facebook or Google Messages Account to reconnect. Omit it to link a new Account. | [optional] 

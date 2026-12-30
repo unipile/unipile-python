@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Create an email category
 
-Creates a new category in the account mailbox, which can then be assigned to emails through the `categories` field. A category name is unique within a mailbox: creating one with a name already in use returns a conflict.
+Creates a new category in the account mailbox, which can then be assigned to emails through the `categories` field. A category name is unique within a mailbox: creating one with a name already in use returns a conflict. This operation is unavailable on shared mailboxes connected through delegated Outlook authorization.
 
 ### Example
 
@@ -97,7 +97,7 @@ Name | Type | Description  | Notes
 
 Delete an email category
 
-Deletes the specific category from the account mailbox. Emails already carrying it keep the category name, which is no longer part of the mailbox list.
+Deletes the specific category from the account mailbox. Emails already carrying it keep the category name, which is no longer part of the mailbox list. This operation is unavailable on shared mailboxes connected through delegated Outlook authorization.
 
 ### Example
 
@@ -284,7 +284,7 @@ Name | Type | Description  | Notes
 
 List email categories
 
-Returns the categories defined in the account mailbox, so you can discover the valid values to assign to an email through the `categories` field. Categories are a mailbox-wide list, independent from folders: assigning one does not move the email. Subscribe to the `email.update` webhook event to be notified when the categories of an email change.
+Returns the categories defined in the account mailbox, so you can discover the valid values to assign to an email through the `categories` field. Categories are a mailbox-wide list, independent from folders: assigning one does not move the email. Subscribe to the `email.update` webhook event to be notified when the categories of an email change. This operation is unavailable on shared mailboxes connected through delegated Outlook authorization.
 
 ### Example
 
