@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **url_expires_at** | **str** | The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ). | [optional] 
 **content** | **str** | The file content encoded as base64, when available directly without an additional download. | [optional] 
 **type** | **str** |  | 
+**alternative_text** | **str** | Alternative text describing the image for accessibility, when available. | [optional] 
 **size** | [**ImageSize**](ImageSize.md) |  | [optional] 
 **sticker** | **bool** | The image is a sticker (should be displayed differently) | 
 

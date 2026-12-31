@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **headcount** | **float** | The number of employees of the Company. | [optional] 
 **headcount_range** | [**GetClassicCompanyProfile200ResponseInsightsHeadcountRange**](GetClassicCompanyProfile200ResponseInsightsHeadcountRange.md) |  | [optional] 
-**heacount_growth** | [**List[GetClassicCompanyProfile200ResponseInsightsHeacountGrowthInner]**](GetClassicCompanyProfile200ResponseInsightsHeacountGrowthInner.md) | A list of time markers to create a chart showing the evolution of the number of employees. | [optional] 
+**headcount_growth** | [**List[GetClassicCompanyProfile200ResponseInsightsHeadcountGrowthInner]**](GetClassicCompanyProfile200ResponseInsightsHeadcountGrowthInner.md) | A list of time markers to create a chart showing the evolution of the number of employees. | [optional] 
+**heacount_growth** | [**List[GetClassicCompanyProfile200ResponseInsightsHeadcountGrowthInner]**](GetClassicCompanyProfile200ResponseInsightsHeadcountGrowthInner.md) | Deprecated alias of headcount_growth. Use headcount_growth instead. | [optional] 
 **growth_periods** | [**List[GetClassicCompanyProfile200ResponseInsightsGrowthPeriodsInner]**](GetClassicCompanyProfile200ResponseInsightsGrowthPeriodsInner.md) | A list of time markers to create a chart showing the evolution of the number of employees. | [optional] 
 **average_tenure** | **float** | The average years of experience of employees. | [optional] 
 

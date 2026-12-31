@@ -1,6 +1,6 @@
 # LinkNewAccountConfigGoogle
 
-Oauth authentication configuration.
+Google configuration for Hosted Auth.
 
 ## Properties
 

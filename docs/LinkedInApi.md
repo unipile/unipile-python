@@ -60,7 +60,7 @@ Method | HTTP request | Description
 [**proxy_request**](LinkedInApi.md#proxy_request) | **POST** /v2/{account_id}/linkedin/ | Perform a Request to any LinkedIn API Endpoint
 [**publish_classic_job_posting**](LinkedInApi.md#publish_classic_job_posting) | **POST** /v2/{account_id}/linkedin/jobs/{job_id}/publish | Publish a Job Posting
 [**publish_recruiter_job_posting**](LinkedInApi.md#publish_recruiter_job_posting) | **POST** /v2/{account_id}/linkedin/recruiter/projects/{project_id}/jobs/{job_id}/publish | Publish a Job Posting
-[**save_recruiter_candidate_to_pipeline**](LinkedInApi.md#save_recruiter_candidate_to_pipeline) | **POST** /v2/{account_id}/linkedin/recruiter/projects/{project_id}/pipeline/candidate/save | Save a Candidate
+[**save_recruiter_candidate_to_pipeline**](LinkedInApi.md#save_recruiter_candidate_to_pipeline) | **POST** /v2/{account_id}/linkedin/recruiter/projects/{project_id}/pipeline/candidate/save | Save or Move a Candidate
 [**save_sales_account_to_list**](LinkedInApi.md#save_sales_account_to_list) | **POST** /v2/{account_id}/linkedin/sales-navigator/account-lists/{list_id}/save | Save an Account To a List
 [**save_sales_lead_to_list**](LinkedInApi.md#save_sales_lead_to_list) | **POST** /v2/{account_id}/linkedin/sales-navigator/lead-lists/{list_id}/save | Save a Lead To a List
 [**select_contract**](LinkedInApi.md#select_contract) | **POST** /v2/{account_id}/linkedin/contracts/{contract_id}/select | Select a Contract
@@ -4848,9 +4848,9 @@ Name | Type | Description  | Notes
 # **save_recruiter_candidate_to_pipeline**
 > SaveRecruiterCandidateToPipeline200Response save_recruiter_candidate_to_pipeline(project_id, account_id, save_recruiter_candidate_to_pipeline_request)
 
-Save a Candidate
+Save or Move a Candidate
 
-Saves a candidate to the pipeline of a project
+Adds a candidate to the specified stage of a project pipeline. If the candidate is already in the project pipeline, moves them to the specified stage.
 
 ### Example
 
@@ -4884,12 +4884,12 @@ configuration.api_key['apiKey'] = os.environ["API_KEY"]
 with unipile.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = unipile.LinkedInApi(api_client)
-    project_id = 'project_id_example' # str | The ID of the Hiring Project where the candidate should be saved to.
+    project_id = 'project_id_example' # str | The ID of the hiring project whose pipeline the candidate should be added to or moved within.
     account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
     save_recruiter_candidate_to_pipeline_request = unipile.SaveRecruiterCandidateToPipelineRequest() # SaveRecruiterCandidateToPipelineRequest | 
 
     try:
-        # Save a Candidate
+        # Save or Move a Candidate
         api_response = api_instance.save_recruiter_candidate_to_pipeline(project_id, account_id, save_recruiter_candidate_to_pipeline_request)
         print("The response of LinkedInApi->save_recruiter_candidate_to_pipeline:\n")
         pprint(api_response)
@@ -4904,7 +4904,7 @@ with unipile.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **project_id** | **str**| The ID of the Hiring Project where the candidate should be saved to. | 
+ **project_id** | **str**| The ID of the hiring project whose pipeline the candidate should be added to or moved within. | 
  **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
  **save_recruiter_candidate_to_pipeline_request** | [**SaveRecruiterCandidateToPipelineRequest**](SaveRecruiterCandidateToPipelineRequest.md)|  | 
 
@@ -4925,7 +4925,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Default Response |  -  |
+**200** | Confirmation that the candidate was added to or moved within the project pipeline. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

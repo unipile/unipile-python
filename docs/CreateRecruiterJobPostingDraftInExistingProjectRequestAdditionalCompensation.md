@@ -1,6 +1,6 @@
 # CreateRecruiterJobPostingDraftInExistingProjectRequestAdditionalCompensation
 
-Any additional compensation for the job.
+Any additional compensation for the job. Set to null to remove compensation when no salary is provided.
 
 ## Properties
 

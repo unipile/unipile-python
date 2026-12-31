@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**get_post_reactions_list**](PostsApi.md#get_post_reactions_list) | **GET** /v2/{account_id}/posts/{post_id}/reactions | List all Post&#39;s Reactions
 [**get_post_reposts_list**](PostsApi.md#get_post_reposts_list) | **GET** /v2/{account_id}/posts/{post_id}/reposts | List all Post&#39;s Reposts
 [**get_posts_list**](PostsApi.md#get_posts_list) | **GET** /v2/{account_id}/users/{user_id}/posts | List all User&#39;s Posts
+[**get_saved_posts_list**](PostsApi.md#get_saved_posts_list) | **GET** /v2/{account_id}/posts/saved | List Saved Posts
 [**get_user_comments_list**](PostsApi.md#get_user_comments_list) | **GET** /v2/{account_id}/users/{user_id}/comments | List all User Comments
 [**get_user_reactions_list**](PostsApi.md#get_user_reactions_list) | **GET** /v2/{account_id}/users/{user_id}/reactions | List all User Reactions
 [**pin_post_comment**](PostsApi.md#pin_post_comment) | **POST** /v2/{account_id}/posts/{post_id}/comments/{comment_id}/pin | Pin a Comment
@@ -28,7 +29,9 @@ Method | HTTP request | Description
 [**remove_post_reaction**](PostsApi.md#remove_post_reaction) | **DELETE** /v2/{account_id}/posts/{post_id}/reactions | Remove Reaction from a Post
 [**reply_to_comment**](PostsApi.md#reply_to_comment) | **POST** /v2/{account_id}/posts/{post_id}/comments/{comment_id} | Reply to a Comment
 [**resolve_post_draft**](PostsApi.md#resolve_post_draft) | **GET** /v2/{account_id}/posts/drafts/{draft_id} | Resolve a Post Draft
+[**save_post**](PostsApi.md#save_post) | **POST** /v2/{account_id}/posts/{post_id}/save | Save a Post
 [**unpin_post_comment**](PostsApi.md#unpin_post_comment) | **DELETE** /v2/{account_id}/posts/{post_id}/comments/{comment_id}/pin | Unpin a Comment
+[**unsave_post**](PostsApi.md#unsave_post) | **POST** /v2/{account_id}/posts/{post_id}/unsave | Unsave a Post
 [**update_post**](PostsApi.md#update_post) | **PATCH** /v2/{account_id}/posts/{post_id} | Update a Post
 [**update_post_comment**](PostsApi.md#update_post_comment) | **PATCH** /v2/{account_id}/posts/{post_id}/comments/{comment_id} | Update a Comment
 
@@ -1492,6 +1495,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_saved_posts_list**
+> GetSavedPostsList200Response get_saved_posts_list(account_id, offset=offset, cursor=cursor, limit=limit)
+
+List Saved Posts
+
+Returns the posts saved by the account owner, as previews: use *Get a Post* for their counters, permissions and full attachments. Some providers do not support saved posts.
+
+### Example
+
+* Api Key Authentication (apiKey):
+
+```python
+import unipile
+from unipile.models.get_saved_posts_list200_response import GetSavedPostsList200Response
+from unipile.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.unipile.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = unipile.Configuration(
+    host = "https://api.unipile.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKey
+configuration.api_key['apiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with unipile.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = unipile.PostsApi(api_client)
+    account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
+    offset = 56 # int | An offset used for pagination, if supported by the provider, else use `cursor`. (optional)
+    cursor = 'cursor_example' # str | A cursor used for pagination. If supported by the provider, use `next_cursor` given by the previous page of the list, else use `offset`. (optional)
+    limit = 20 # int | The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. (optional) (default to 20)
+
+    try:
+        # List Saved Posts
+        api_response = api_instance.get_saved_posts_list(account_id, offset=offset, cursor=cursor, limit=limit)
+        print("The response of PostsApi->get_saved_posts_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PostsApi->get_saved_posts_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
+ **offset** | **int**| An offset used for pagination, if supported by the provider, else use &#x60;cursor&#x60;. | [optional] 
+ **cursor** | **str**| A cursor used for pagination. If supported by the provider, use &#x60;next_cursor&#x60; given by the previous page of the list, else use &#x60;offset&#x60;. | [optional] 
+ **limit** | **int**| The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page. | [optional] [default to 20]
+
+### Return type
+
+[**GetSavedPostsList200Response**](GetSavedPostsList200Response.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A page of saved posts. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_user_comments_list**
 > GetUserCommentsList200Response get_user_comments_list(user_id, account_id, offset=offset, cursor=cursor, limit=limit)
 
@@ -2093,6 +2181,87 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **save_post**
+> SavePost200Response save_post(post_id, account_id)
+
+Save a Post
+
+Adds a post to the saved posts of the account owner. Some providers do not support saved posts.
+
+### Example
+
+* Api Key Authentication (apiKey):
+
+```python
+import unipile
+from unipile.models.save_post200_response import SavePost200Response
+from unipile.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.unipile.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = unipile.Configuration(
+    host = "https://api.unipile.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKey
+configuration.api_key['apiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with unipile.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = unipile.PostsApi(api_client)
+    post_id = 'post_id_example' # str | The ID of the Post to save.<br>Use IDs from *List Saved Posts*, *Get a Post* or *List all User's Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns.
+    account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
+
+    try:
+        # Save a Post
+        api_response = api_instance.save_post(post_id, account_id)
+        print("The response of PostsApi->save_post:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PostsApi->save_post: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **post_id** | **str**| The ID of the Post to save.&lt;br&gt;Use IDs from *List Saved Posts*, *Get a Post* or *List all User&#39;s Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns. | 
+ **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
+
+### Return type
+
+[**SavePost200Response**](SavePost200Response.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Confirms the post has been saved. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **unpin_post_comment**
 > UnpinPostComment200Response unpin_post_comment(post_id, comment_id, account_id)
 
@@ -2174,6 +2343,87 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Result of unpinning a comment from a post. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **unsave_post**
+> UnsavePost200Response unsave_post(post_id, account_id)
+
+Unsave a Post
+
+Removes a post from the saved posts of the account owner. Some providers also remove it from the collections it was saved to, and some do not support saved posts.
+
+### Example
+
+* Api Key Authentication (apiKey):
+
+```python
+import unipile
+from unipile.models.unsave_post200_response import UnsavePost200Response
+from unipile.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.unipile.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = unipile.Configuration(
+    host = "https://api.unipile.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiKey
+configuration.api_key['apiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with unipile.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = unipile.PostsApi(api_client)
+    post_id = 'post_id_example' # str | The ID of the Post to unsave.<br>Use IDs from *List Saved Posts*, *Get a Post* or *List all User's Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns.
+    account_id = 'account_id_example' # str | ID of the Account (acc_xxx) to call the method on behalf of.
+
+    try:
+        # Unsave a Post
+        api_response = api_instance.unsave_post(post_id, account_id)
+        print("The response of PostsApi->unsave_post:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PostsApi->unsave_post: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **post_id** | **str**| The ID of the Post to unsave.&lt;br&gt;Use IDs from *List Saved Posts*, *Get a Post* or *List all User&#39;s Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns. | 
+ **account_id** | **str**| ID of the Account (acc_xxx) to call the method on behalf of. | 
+
+### Return type
+
+[**UnsavePost200Response**](UnsavePost200Response.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Confirms the post has been unsaved. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

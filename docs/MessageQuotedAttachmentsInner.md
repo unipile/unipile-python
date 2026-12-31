@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **duration** | **float** | The duration of the video in seconds. | [optional] 
 **voice_note** | **bool** | The audio is a voice note (should be displayed differently) | 
 **waveform** | **List[int]** | The waveform of the voice note, as a list of amplitude values between 0 and 100. | [optional] 
+**alternative_text** | **str** | Alternative text describing the image for accessibility, when available. | [optional] 
 **size** | [**Video1Size**](Video1Size.md) |  | 
 **sticker** | **bool** | The image is a sticker (should be displayed differently) | 
 **gif** | **bool** | The video is a GIF (should be displayed differently) | 

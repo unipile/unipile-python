@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**stage_id** | **str** | The ID of the Pipeline stage. | 
-**candidate_id** | **str** | The ID of the Candidate (or the User Profile ID) to be saved to the Pipeline. | 
+**stage_id** | **str** | The ID of the target pipeline stage. | 
+**candidate_id** | **str** | The candidate ID or user profile ID of the person to add or move in the project pipeline. | 
 
 ## Example
 
