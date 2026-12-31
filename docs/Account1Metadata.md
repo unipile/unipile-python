@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **products_connection_status** | **Dict[str, str]** | The status of the connection to a product, if the account is connected to multiple products. | [optional] 
 **products_display_names** | **Dict[str, str]** | The human-readable name of a product, keyed like products_connection_status, when the product has one (e.g. the name of a Facebook Page). | [optional] 
 **custom_data** | **Dict[str, str]** | Custom data of the account. This is where you can store custom data using \&quot;Update an account\&quot; method. | [optional] 
+**mailbox_id** | **str** | The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it. | [optional] 
 
 ## Example
 

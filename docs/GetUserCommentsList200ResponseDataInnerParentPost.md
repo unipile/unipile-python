@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **object** | **str** |  | 
 **id** | **str** | The ID of the post for the provider. | 
 **share_url** | **str** | The URL to share the post. | 
+**created_at** | **str** | The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ). | 
 **text** | **str** | The text content of the post. | 
 **attachments** | [**List[MessageQuotedAttachmentsInner]**](MessageQuotedAttachmentsInner.md) | List of post attachments. | 
 **author** | [**PostAuthor**](PostAuthor.md) |  | 
-**created_at** | **str** | The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ). | 
 **title** | **str** | The title of the post. | [optional] 
 **user_reacted** | [**PostQuotedPostUserReacted**](PostQuotedPostUserReacted.md) |  | 
 **permissions** | [**PostPermissions**](PostPermissions.md) |  | 

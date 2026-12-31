@@ -1,6 +1,6 @@
 # CreateRecruiterJobPostingDraftInExistingProjectRequestSalary
 
-The base salary for the job.
+The base salary for the job. Set to null to remove compensation when no other compensation is provided.
 
 ## Properties
 

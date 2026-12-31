@@ -1,11 +1,12 @@
 # SaveRecruiterCandidateToPipeline200Response
 
+Confirmation that the candidate was added to or moved within the project pipeline.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**object** | **str** |  | 
+**object** | **str** | Confirms that the candidate was added to or moved within the project pipeline. | 
 
 ## Example
 

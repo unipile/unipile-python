@@ -7,7 +7,7 @@ Specific provider configuration for the hosted auth session.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **google** | [**LinkNewAccountConfigGoogle**](LinkNewAccountConfigGoogle.md) |  | [optional] 
-**outlook** | [**LinkNewAccountConfigGoogle**](LinkNewAccountConfigGoogle.md) |  | [optional] 
+**outlook** | [**LinkNewAccountConfigOutlook**](LinkNewAccountConfigOutlook.md) |  | [optional] 
 **linkedin** | [**LinkNewAccountConfigLinkedin**](LinkNewAccountConfigLinkedin.md) |  | [optional] 
 **whatsapp** | [**LinkNewAccountConfigWhatsapp**](LinkNewAccountConfigWhatsapp.md) |  | [optional] 
 **google_messages** | [**GoogleMessagesConfig**](GoogleMessagesConfig.md) |  | [optional] 
